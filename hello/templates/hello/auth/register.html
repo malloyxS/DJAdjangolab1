@@ -1,0 +1,21 @@
+{% extends 'hello/base.html' %}
+
+{% block title %}Регистрация — ExoForge{% endblock %}
+
+{% block content %}
+<section class="hero hero-compact">
+    <h1>Регистрация</h1>
+    <p class="hero-text">Создайте аккаунт для доступа к корзине и оформлению заказов.</p>
+</section>
+
+<section class="card">
+    <form method="post" class="styled-form">
+        {% csrf_token %}
+        {% include 'hello/_inc/_form_fields.html' %}
+        <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+            <a href="{% url 'login' %}" class="btn btn-secondary">Уже есть аккаунт</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'hello/base.html' %}
+
+{% block title %}Корзина — ExoForge{% endblock %}
+
+{% block content %}
+<section class="hero hero-compact">
+    <h1>Корзина</h1>
+</section>
+
+{% if items %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Товар</th>
+            <th>Цена</th>
+            <th>Количество</th>
+            <th>Сумма</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td><a href="{% url 'clothes_detail' item.product.pk %}">{{ item.product.name }}</a></td>
+            <td>{{ item.product.price }} руб.</td>
+            <td class="qty-cell">
+                <form method="post" action="{% url 'cart_update' item.product.pk %}" class="qty-form">
+                    {% csrf_token %}
+                    <button type="submit" name="action" value="decrease" class="btn btn-small">−</button>
+                    <span class="qty-value">{{ item.quantity }}</span>
+                    <button type="submit" name="action" value="increase" class="btn btn-small">+</button>
+                </form>
+            </td>
+            <td>{{ item.sum }} руб.</td>
+            <td>
+                <a href="{% url 'cart_remove' item.product.pk %}" class="btn btn-small btn-danger">Удалить</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<section class="card cart-summary">
+    <p>Всего товаров в корзине: <strong>{{ total_count }}</strong></p>
+    <p>Итоговая стоимость: <strong>{{ total_price }} руб.</strong></p>
+    <div class="btn-row">
+        <a href="{% url 'checkout' %}" class="btn btn-primary">Оформить заказ</a>
+        <a href="{% url 'cart_clear' %}" class="btn btn-danger">Очистить корзину</a>
+        <a href="{% url 'catalog' %}" class="btn btn-secondary">Продолжить покупки</a>
+    </div>
+</section>
+{% else %}
+<p class="empty-msg">Корзина пуста. <a href="{% url 'catalog' %}">Перейти в каталог</a>.</p>
+{% endif %}
+{% endblock %}

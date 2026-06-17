@@ -1,0 +1,45 @@
+{% extends 'hello/base.html' %}
+
+{% block title %}{{ item.name }} — ExoForge{% endblock %}
+
+{% block content %}
+<section class="hero hero-compact">
+    <h1>{{ item.name }}</h1>
+    <div class="btn-row">
+        <a href="{% url 'clothes_list' %}" class="btn btn-secondary">К списку</a>
+        {% if user.is_staff %}
+        <a href="{% url 'clothes_update' item.pk %}" class="btn btn-primary">Редактировать</a>
+        <a href="{% url 'clothes_delete' item.pk %}" class="btn btn-danger">Удалить</a>
+        {% endif %}
+        {% if user.is_authenticated and item.is_exists %}
+        <a href="{% url 'cart_add' item.pk %}" class="btn btn-accent">В корзину</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="card detail-card">
+    {% if item.photo %}
+    <img src="{{ item.photo.url }}" alt="{{ item.name }}" class="detail-photo">
+    {% endif %}
+    <dl class="detail-list">
+        <dt>Цена</dt>
+        <dd>{{ item.price }} руб.</dd>
+        <dt>Размер (рост)</dt>
+        <dd>{{ item.size }} см</dd>
+        <dt>Категория</dt>
+        <dd>{{ item.category.name }}</dd>
+        <dt>Коллекции</dt>
+        <dd>
+            {% for col in item.collection.all %}
+            {{ col.name }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+            не указаны
+            {% endfor %}
+        </dd>
+        <dt>В наличии</dt>
+        <dd>{% if item.is_exists %}Да{% else %}Нет{% endif %}</dd>
+        <dt>Дата добавления</dt>
+        <dd>{{ item.create_date|date:"d.m.Y H:i" }}</dd>
+    </dl>
+</section>
+{% endblock %}

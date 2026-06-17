@@ -1,0 +1,41 @@
+{% extends 'hello/base.html' %}
+
+{% block title %}Мои заказы — ExoForge{% endblock %}
+
+{% block content %}
+<section class="hero hero-compact">
+    <h1>Мои заказы</h1>
+</section>
+
+{% if orders %}
+{% for order in orders %}
+<section class="card">
+    <h2>Заказ №{{ order.pk }} — {{ order.get_status_display }}</h2>
+    <p>Дата: {{ order.created_at|date:"d.m.Y H:i" }}</p>
+    <p>Итого: {{ order.total_price }} руб.</p>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Товар</th>
+                <th>Цена</th>
+                <th>Количество</th>
+                <th>Сумма</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in order.items.all %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.price }} руб.</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.sum_price }} руб.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endfor %}
+{% else %}
+<p class="empty-msg">У вас пока нет заказов. <a href="{% url 'catalog' %}">Перейти в каталог</a>.</p>
+{% endif %}
+{% endblock %}
